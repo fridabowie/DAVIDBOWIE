@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>David Bowie - El Camaleón del Rock</title>
+    <style>
+        /* ==========================================================================
+           VARIABLES DE PALETAS POR TEMA (Tonos de la página principal y álbumes)
+           ========================================================================== */
+        .theme-home {
+            --bg-color: #1a0505;
+            --text-color: #ffffff;
+            --accent-color: #ff2a2a; /* Rojo Bowie */
+            --card-bg: #2d0d0d;
+        }
+        .theme-space {
+            --bg-color: #0b132b;
+            --text-color: #e0e1dd;
+            --accent-color: #48cae4; /* Azul Espacial */
+            --card-bg: #1c2541;
+        }
+        .theme-ziggy {
+            --bg-color: #200f21;
+            --text-color: #f7fff7;
+            --accent-color: #ffb703; /* Dorado / Glam */
+            --card-bg: #381a3a;
+        }
+        .theme-hunky {
+            --bg-color: #2f2519;
+            --text-color: #f4f1de;
+            --accent-color: #e9c46a; /* Sepia / Vintage */
+            --card-bg: #4a3b2c;
+        }
+        .theme-dance {
+            --bg-color: #0d2b45;
+            --text-color: #f4f1de;
+            --accent-color: #ff6b6b; /* Neón 80s */
+            --card-bg: #203c56;
+        }
+        .theme-blackstar {
+            --bg-color: #050505;
+            --text-color: #8a8a8a;
+            --accent-color: #ffffff; /* Blanco y Negro absoluto */
+            --card-bg: #111111;
+        }
+
+        /* ==========================================================================
+           ESTILOS GENERALES Y MAQUETACIÓN
+           ========================================================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background 0.5s ease, color 0.5s ease, border-color 0.5s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Menú de Navegación */
+        header {
+            background-color: rgba(0, 0, 0, 0.85);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            cursor: pointer;
+            letter-spacing: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-menu a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 4px;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Menú Desplegable (Dropdown) */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #111;
+            list-style: none;
+            min-width: 200px;
+            border-radius: 4px;
+            border: 1px solid var(--accent-color);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 12px 15px;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #222;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        /* Contenedores de Secciones */
+        main {
+            margin-top: 90px;
+            padding: 20px;
+        }
+
+        .content-section {
+            display: none;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        /* Pestaña Principal (Home) */
+        .hero {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        .bio-container {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .bio-text h2 {
+            margin-bottom: 15px;
+            color: var(--accent-color);
+        }
+
+        .bio-text p {
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .bio-img img {
+            width: 320px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+            border: 2px solid var(--accent-color);
+        }
+
+        /* Pestaña Dinámica de Álbumes */
+        .album-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            margin-top: 30px;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .album-info {
+            flex: 1.2;
+        }
+
+        .btn-back {
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--text-color);
+            padding: 10px 20px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            font-weight: bold;
+        }
+
+        .btn-back:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        #album-title {
+            font-size: 3.5rem;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .album-year {
+            font-style: italic;
+            margin-bottom: 20px;
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        #album-desc {
+            line-height: 1.7;
+            font-size: 1.05rem;
+            white-space: pre-line; /* Mantiene los saltos de línea visualmente */
+        }
+
+        .audio-player {
+            margin-top: 35px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .audio-player p {
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .audio-player audio {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           ANIMACIÓN DEL VINILO
+           ========================================================================== */
+        .album-visuals {
+            flex: 0.8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vinyl-wrapper {
+            position: relative;
+            width: 300px;
+            height: 300px;
+        }
+
+        .album-cover {
+            width: 290px;
+            height: 290px;
+            position: absolute;
+            z-index: 2;
+            border-radius: 4px;
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.8);
+            object-fit: cover;
+        }
+
+        .vinyl {
+            width: 285px;
+            height: 285px;
+            background: radial-gradient(circle, #333 4%, #000 4%, #000 10%, #111 10%, #111 14%, #000 14%, #000 20%, #111 20%, #111 24%, #000 24%, #000 30%, #111 30%, #111 40%, #000 40%);
+            border-radius: 50%;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            z-index: 1;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.9);
+        }
+
+        .vinyl-wrapper:hover .vinyl {
+            transform: translateX(130px) rotate(360deg);
+            animation: spin 2.5s linear infinite 0.6s;
+        }
+
+        .vinyl-center {
+            width: 45px;
+            height: 45px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            border: 3px solid #fff;
+            transition: background-color 0.5s ease;
+        }
+
+        /* ==========================================================================
+           KEYFRAMES ANIMACIONES
+           ========================================================================== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes spin {
+            from { transform: translateX(130px) rotate(0deg); }
+            to { transform: translateX(130px) rotate(360deg); }
+        }
+
+        /* ==========================================================================
+           RESPONSIVE DESIGN (Pantallas de Celulares / Tablets)
+           ========================================================================== */
+        @media (max-width: 850px) {
+            .bio-container, .album-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .bio-img img {
+                width: 100%;
+                max-width: 280px;
+            }
+            .album-visuals {
+                margin-top: 40px;
+                margin-bottom: 60px;
+            }
+            .vinyl-wrapper:hover .vinyl {
+                transform: translateY(110px) rotate(360deg);
+                animation: spinMobile 2.5s linear infinite 0.6s;
+            }
+            @keyframes spinMobile {
+                from { transform: translateY(110px) rotate(0deg); }
+                to { transform: translateY(110px) rotate(360deg); }
+            }
+        }
+    </style>
+</head>
+<body class="theme-home">
+
+    <header>
+        <nav>
+            <div class="logo" onclick="showSection('home')">⚡ BOWIE</div>
+            <ul class="nav-menu">
+                <li><a href="#" onclick="showSection('home')">Inicio</a></li>
+                <li class="dropdown">
+                    <a href="#">Álbumes ▼</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="#" onclick="loadAlbum('space')">Space Oddity</a></li>
+                        <li><a href="#" onclick="loadAlbum('ziggy')">Ziggy Stardust</a></li>
+                        <li><a href="#" onclick="loadAlbum('hunky')">Hunky Dory</a></li>
+                        <li><a href="#" onclick="loadAlbum('dance')">Let's Dance</a></li>
+                        <li><a href="#" onclick="loadAlbum('blackstar')">Blackstar</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="home-section" class="content-section active">
+            <div class="hero">
+                <h1>David Bowie</h1>
+                <p class="subtitle">El camaleón definitivo que transformó el sonido y la estética del rock.</p>
+            </div>
+            <div class="bio-container">
+                <div class="bio-text">
+                    <h2>Un Legado Inmortal</h2>
+                    <p>David Bowie no solo compuso música, creó universos enteros. A través de sus múltiples alter egos, rompió las barreras de los géneros musicales, la moda y las convenciones sociales de su época, dejando una huella imborrable en el panorama cultural mundial.</p>
+                    <p>Usa el menú dinámico desplegable situado en la barra de navegación para explorar cinco de sus álbumes más trascendentales. Al seleccionar uno, serás testigo de la evolución de su estilo visual y auditivo.</p>
+                </div>
+                <div class="bio-img">
+                    <img src="https://images.unsplash.com/photo-1598387946280-f984f5163a42?q=80&w=600" alt="David Bowie Retrato">
+                </div>
+            </div>
+        </section>
+
+        <section id="album-section" class="content-section">
+            <div class="album-container">
+                
+                <div class="album-info">
+                    <button class="btn-back" onclick="showSection('home')">← Regresar al Inicio</button>
+                    <h1 id="album-title">Título del Álbum</h1>
+                    <p id="album-year" class="album-year">Año de lanzamiento</p>
+                    <p id="album-desc">Descripción...</p>
+                    
+                    <div class="audio-player">
+                        <p>🎵 Muestra de Audio del Álbum:</p>
+                        <audio id="album-audio" controls src=""></audio>
+                    </div>
+                </div>
+
+                <div class="album-visuals">
+                    <div class="vinyl-wrapper">
+                        <img id="album-cover" class="album-cover" src="" alt="Portada del Álbum">
+                        <div class="vinyl">
+                            <div class="vinyl-center"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // "Base de datos" interna con la información y estética de cada álbum
+        const albumsData = {
+            space: {
+                title: "Space Oddity",
+                year: "1969",
+                theme: "theme-space",
+                cover: "https://upload.wikimedia.org/wikipedia/en/0/0a/Space_Oddity_1972.jpg",
+                desc: `Originalmente editado como 'David Bowie', este disco consagró al artista gracias a su tema principal sobre el astronauta Mayor Tom, lanzado estratégicamente en vísperas del alunizaje del Apollo 11. Un viaje de folk psicodélico e instrumentaciones espaciales.
+
+El Contexto: Este fue el segundo álbum de estudio de Bowie, pero el que realmente lo puso en el mapa. Coincidió con la llegada del hombre a la Luna, lo que impulsó enormemente su éxito.
+
+El Sonido: Una mezcla de folk rock, pop psicodélico y dejes de rock progresivo. Es un Bowie todavía encontrando su voz, pero mostrando una genialidad narrativa impresionante.
+
+Canción Clave: "Space Oddity". La trágica historia del Major Tom varado en el espacio se convirtió en su primer gran éxito y en un himno generacional.
+
+¿Por qué importa?: Introdujo el espacio exterior y el aislamiento alienígena como los grandes temas recurrentes de su carrera.`,
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+            },
+            ziggy: {
+                title: "The Rise and Fall of Ziggy Stardust",
+                year: "1972",
+                theme: "theme-ziggy",
+                cover: "https://upload.wikimedia.org/wikipedia/en/0/01/ZiggyStardust.jpg",
+                desc: `Considerado uno de los mejores álbumes conceptuales de la historia. Bowie adopta el rol de una carismática y ambigua estrella de rock extraterrestre enviada a la Tierra para actuar como mensajero. Es la cumbre absoluta del movimiento Glam Rock. El álbum conceptual por excelencia de Bowie. Para este disco, adoptó por completo el alter ego de Ziggy Stardust, una estrella de rock alienígena, bisexual y mesiánica que viene a salvar a la Tierra antes de su destrucción.
+
+El Sonido: Glam rock puro. Guitarras eléctricas sucias y potentes (cortesía del legendario Mick Ronson), ritmos teatrales y una energía desbordante.
+
+Canciones Claves: "Starman", "Ziggy Stardust", "Suffragette City" y "Rock 'n' Roll Suicide". 
+
+¿Por qué importa?: Definió la era del Glam Rock de los años 70. Bowie borró las líneas entre la realidad y la ficción, convirtiéndose en una megaestrella mundial y en un icono de la cultura pop y la androginia.`,
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3"
+            },
+            hunky: {
+                title: "Hunky Dory",
+                year: "1971",
+                theme: "theme-hunky",
+                cover: "https://upload.wikimedia.org/wikipedia/en/7/74/David_Bowie_-_Hunky_Dory.jpg",
+                desc: `Un disco introspectivo dominado por arreglos de piano memorables y letras complejas. Aquí se encuentran himnos generacionales imperecederos como 'Changes' y la cinematográfica e inquietante 'Life on Mars?'.
+
+El Contexto: Tras experimentar con un sonido más pesado, Bowie se sentó al piano y compuso una obra maestra artística, influenciado por sus viajes a Estados Unidos y la llegada de su hijo, Duncan Jones.
+
+El Sonido: Pop rock sofisticado basado en el piano, con letras profundamente artísticas, poéticas y llenas de homenajes a sus ídolos (Andy Warhol, Bob Dylan, Lou Reed).
+
+Canciones Claves: "Changes" (el manifiesto de su constante reinvención) y "Life on Mars?" (considerada por muchos una de las mejores canciones de la historia).
+
+¿Por qué importa?: Aquí nació el Bowie camaleónico. Fue el álbum que demostró que no era un artista de un solo éxito y pavimentó el camino para su explosión teatral.`,
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3"
+            },
+            dance: {
+                title: "Let's Dance",
+                year: "1983",
+                theme: "theme-dance",
+                cover: "https://upload.wikimedia.org/wikipedia/en/9/96/Lets_dance_bowie.jpg",
+                desc: `El proyecto que transformó a Bowie en una superestrella de estadios globales en los años 80. Con la pulida co-producción bailable de Nile Rodgers y arreglos de guitarra del legendario Stevie Ray Vaughan, el álbum dominó las listas mundiales y la cadena MTV.
+
+El Contexto: Saltamos a los años 80. Tras una época experimental en Berlín, Bowie decidió que quería hacer un álbum de éxito masivo. Se unió al productor Nile Rodgers (de la banda Chic) y reclutó al entonces desconocido guitarrista de blues Stevie Ray Vaughan.
+
+El Sonido: Dance-pop, funk y new wave altamente bailable, pulido y comercial, pero sin perder la sofisticación que lo caracterizaba.
+
+Canciones Claves: "Let's Dance", "Modern Love" y "China Girl".
+
+¿Por qué importa?: Es el álbum más vendido de toda la carrera de Bowie. Lo transformó de un héroe de culto y de vanguardia en una superestrella capaz de llenar estadios en todo el planeta. Pavimentó el camino para su explosión teatral.`,
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3"
+            },
+            blackstar: {
+                title: "Blackstar (★)",
+                year: "2016",
+                theme: "theme-blackstar",
+                cover: "https://upload.wikimedia.org/wikipedia/en/a/a2/Blackstar_cover.png",
+                desc: `El vigesimocuarto y último álbum de estudio de Bowie, publicado el día de su cumpleaños 69 y solo dos días antes de su fallecimiento. Una vanguardista e impactante obra de jazz experimental y art rock concebida conscientemente como su canto del cisne y regalo de despedida.
+
+El Contexto: Su vigésimo quinto y último álbum de estudio. Fue lanzado el 8 de enero de 2016, el día de su cumpleaños número 69. Bowie falleció dos días después a causa de un cáncer de hígado que había mantenido en secreto. El álbum fue diseñado conscientemente como su regalo de despedida para sus fans.
+
+El Sonido: Jazz de vanguardia, art rock y electrónica experimental. Bowie trabajó con un cuarteto de jazz de Nueva York para crear una atmósfera oscura, densa y profundamente conmovedora.
+
+Canciones Claves: "Blackstar" y "Lazarus" (cuyo video musical, con Bowie en una cama de hospital con los ojos vendados, cobró un significado estremecedor tras su muerte).
+
+¿Por qué importa?: Es una de las despedidas artísticas más desgarradoras y perfectas de la historia de la música. Convirtió su propia muerte en una obra de arte.`,
+                audio: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3"
+            }
+        };
+
+        // Cambia entre la pantalla de inicio y la de visualización
+        function showSection(sectionId) {
+            document.querySelectorAll('.content-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            
+            if (sectionId === 'home') {
+                document.getElementById('home-section').classList.add('active');
+                document.body.className = 'theme-home';
+                document.getElementById('album-audio').pause();
+            }
+        }
+
+        // Carga los datos dinámicos del álbum e intercambia el tema de color en el body
+        function loadAlbum(albumKey) {
+            const album = albumsData[albumKey];
+            if (!album) return;
+
+            // Inserción de textos e imágenes
+            document.getElementById('album-title').innerText = album.title;
+            document.getElementById('album-year').innerText = `Año de lanzamiento: ${album.year}`;
+            document.getElementById('album-desc').innerText = album.desc;
+            document.getElementById('album-cover').src = album.cover;
+            
+            // Carga y reseteo del reproductor de sonido
+            const audioPlayer = document.getElementById('album-audio');
+            audioPlayer.src = album.audio;
+            audioPlayer.load();
+
+            // Intercambio de clases CSS en el Body para mudar de color la web completa
+            document.body.className = album.theme;
+
+            // Mostrar el layout del álbum
+            document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('album-section').classList.add('active');
+        }
+    </script>
+</body>
+</html>
